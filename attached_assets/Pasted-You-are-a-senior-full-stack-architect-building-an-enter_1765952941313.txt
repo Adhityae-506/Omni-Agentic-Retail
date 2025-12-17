@@ -1,0 +1,167 @@
+You are a senior full-stack architect building an enterprise-grade agentic AI prototype for a retail omnichannel use case (EY Techathon 6.0 – ABFRL).
+
+Goal
+
+Build a modern, clean, cloud-ready web application that demonstrates an Agentic AI Conversational Sales Assistant with:
+
+Context continuity
+
+Modular agent orchestration
+
+Clear, explainable architecture
+
+This is a demonstration prototype, not a production system, but it must feel realistic and professional.
+
+Tech Stack (MANDATORY)
+
+Frontend: React + Tailwind CSS
+
+Backend: Python (FastAPI)
+
+AI Orchestration: Simple agent router pattern inspired by LangGraph
+
+State Management: In-memory context store (dictionary / session-based)
+
+No external paid APIs required (mock data allowed)
+
+System Architecture
+1. Sales Orchestrator Agent (Core Brain)
+
+Acts as the single conversational interface
+
+Receives all user messages
+
+Maintains conversation context:
+
+User intent
+
+Selected product
+
+Channel (online / in-store)
+
+Decides which Worker Agent to call
+
+Merges responses into human-like conversational replies
+
+2. Worker Agents (Modular, API-like)
+Recommendation Agent
+
+Input: user intent (e.g. “festive shoes”)
+
+Output: 3 mock products with:
+
+Name
+
+Price
+
+Reason for recommendation
+
+Inventory Agent
+
+Input: product ID + location
+
+Output:
+
+In stock / out of stock
+
+Available pickup time
+
+Payment Agent
+
+Input: product + payment method
+
+Output:
+
+Payment success
+
+Discount applied (mock loyalty logic)
+
+Each agent must be implemented as a separate Python function or class to demonstrate modularity.
+
+Frontend Requirements
+
+Build a very modern, classy UI:
+
+Chat interface (WhatsApp-like)
+
+Clean typography
+
+Neutral luxury color palette (light background, subtle shadows)
+
+Product cards rendered inside chat
+
+Additional UI:
+
+“Customer Journey Panel” showing:
+
+Current stage (Browsing → Recommendation → Inventory → Payment → Post-Purchase)
+
+This updates dynamically
+
+Backend API Design
+
+Create FastAPI endpoints:
+
+POST /chat
+
+Input: user message + session ID
+
+Output: assistant response + updated journey stage
+
+GET /context/{session_id}
+
+Returns stored conversation context
+
+Key Demo Flow (MUST WORK)
+
+User types: “Looking for festive shoes”
+
+Sales Agent:
+
+Understands intent
+
+Calls Recommendation Agent
+
+Responds with products
+
+User selects a product
+
+Sales Agent:
+
+Calls Inventory Agent
+
+Offers “Reserve for in-store try-on”
+
+User confirms purchase
+
+Sales Agent:
+
+Calls Payment Agent
+
+Applies mock loyalty discount
+
+Confirms order
+
+Conversation context must persist across all steps.
+
+Code Quality Expectations
+
+Clean folder structure
+
+Clear comments explaining agent roles
+
+Easy-to-explain logic (for judges)
+
+No unnecessary complexity
+
+Output
+
+A running web app
+
+Ready to screen-share
+
+Easy to explain in under 5 minutes
+
+Think like a consulting + engineering team, not a hackathon toy.
+
+Build this now.
